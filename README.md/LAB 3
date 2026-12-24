@@ -1,0 +1,42 @@
+from collections import deque
+
+jug1 = 4
+jug2 = 3
+target = 2
+
+start = (0, 0)
+
+def water_jug():
+    queue = deque([(start, [start])])
+    visited = set()
+
+    while queue:
+        (a, b), path = queue.popleft()
+
+        if (a, b) in visited:
+            continue
+
+        visited.add((a, b))
+
+        if a == target or b == target:
+            print("Solution Found:")
+            for state in path:
+                print(state)
+            return
+
+        next_states = [
+            (jug1, b),
+            (a, jug2),
+            (0, b),
+            (a, 0),
+            (a - min(a, jug2 - b), b + min(a, jug2 - b)),
+            (a + min(b, jug1 - a), b - min(b, jug1 - a))
+        ]
+
+        for state in next_states:
+            if state not in visited:
+                queue.append((state, path + [state]))
+
+    print("No Solution")
+
+water_jug()
